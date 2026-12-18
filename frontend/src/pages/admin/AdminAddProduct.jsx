@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import API from "../../api/axios";
+import AIDescriptionButton from "../../components/admin/AIDescriptionButton";
 
 const MAX_IMAGES = 4;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
@@ -814,10 +815,22 @@ const AdminAddProduct = () => {
 
           {/* DESCRIPTION */}
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
-              Description
-              <span className="ml-1 text-red-500">*</span>
-            </label>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <label className="block text-sm font-semibold text-gray-700">
+                Description
+                <span className="ml-1 text-red-500">*</span>
+              </label>
+
+              <AIDescriptionButton
+                name={formData.name}
+                category={categories.find((c) => c._id === formData.category)?.name}
+                unit={formData.unit}
+                disabled={saving}
+                onGenerated={(text) =>
+                  setFormData((previous) => ({ ...previous, description: text }))
+                }
+              />
+            </div>
 
             <textarea
               name="description"

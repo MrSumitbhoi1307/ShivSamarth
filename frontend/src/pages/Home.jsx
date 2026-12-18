@@ -7,6 +7,7 @@ import {
 
 import HeroBanner from "../components/HeroBanner";
 import CategoryGrid from "../components/CategoryGrid";
+import ForYouSection from "../components/ai/ForYouSection";
 
 const Home = () => {
   return (
@@ -17,6 +18,9 @@ const Home = () => {
 
       {/* ================= CATEGORIES ================= */}
       <CategoryGrid />
+
+      {/* ================= AI RECOMMENDATIONS ================= */}
+      <ForYouSection />
 
       {/* ================= QUICK BENEFITS ================= */}
       <section className="border-b bg-white">

@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
+import SmartSearchPanel from "../components/ai/SmartSearchPanel";
 import {
   ChevronDown,
   Loader2,
@@ -189,6 +190,9 @@ const Products = () => {
             {loading ? "Loading..." : `${products.length} products found`}
           </p>
         </div>
+
+        {/* ================= AI SMART SEARCH ================= */}
+        <SmartSearchPanel query={search} />
 
         {/* ================= FILTER BAR ================= */}
 

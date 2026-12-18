@@ -5,6 +5,7 @@ import { Routes, Route } from "react-router-dom";
 // =========================
 
 import Navbar from "./components/Navbar";
+import ChatWidget from "./components/ai/ChatWidget";
 
 // =========================
 // User Pages
@@ -44,10 +45,12 @@ import AdminBanners from "./pages/admin/AdminBanners";
 import AdminCoupons from "./pages/admin/AdminCoupons";
 import AdminReports from "./pages/admin/AdminReports";
 import AdminProfile from "./pages/admin/AdminProfile";
+import AdminAIInsights from "./pages/admin/AdminAIInsights";
 
 
 function App() {
   return (
+    <>
     <Routes>
 
       {/* =====================================================
@@ -339,6 +342,13 @@ function App() {
             element={<AdminReports />}
           />
 
+          {/* AI Insights */}
+
+          <Route
+            path="/admin/ai-insights"
+            element={<AdminAIInsights />}
+          />
+
           {/* Admin Profile */}
 
           <Route
@@ -351,6 +361,10 @@ function App() {
       </Route>
 
     </Routes>
+
+    {/* AI shopping assistant (hidden inside /admin) */}
+    <ChatWidget />
+    </>
   );
 }
 

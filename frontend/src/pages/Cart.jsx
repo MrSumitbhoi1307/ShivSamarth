@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import { useCart } from "../context/CartContext";
+import CartOffers from "../components/ai/CartOffers";
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -285,6 +286,9 @@ const Cart = () => {
                 </div>
               );
             })}
+
+            {/* AI smart offers */}
+            <CartOffers />
           </div>
 
           {/* ================= ORDER SUMMARY ================= */}

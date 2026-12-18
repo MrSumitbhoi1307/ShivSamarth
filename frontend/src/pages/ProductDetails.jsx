@@ -15,6 +15,9 @@ import API from "../api/axios";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { useWishlist } from "../context/WishlistContext";
+import FrequentlyBought from "../components/ai/FrequentlyBought";
+import SimilarProducts from "../components/ai/SimilarProducts";
+import ReviewSummary from "../components/ai/ReviewSummary";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -406,11 +409,18 @@ const ProductDetails = () => {
           </div>
         </div>
 
+        {/* ================= AI RECOMMENDATIONS ================= */}
+        <FrequentlyBought product={product} />
+        <SimilarProducts productId={id} />
+
         {/* ================= REVIEWS SECTION ================= */}
         <div className="mt-8 rounded-2xl bg-white p-5 shadow-sm dark:bg-gray-800 sm:p-8">
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">
             Customer Reviews
           </h2>
+
+          {/* AI summary of all reviews */}
+          <ReviewSummary productId={id} reviewCount={totalReviews} />
 
           {/* Add Review Form */}
           <div className="mt-5 rounded-xl bg-gray-50 p-5 dark:bg-gray-700">

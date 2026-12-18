@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, Save, ImagePlus, Loader2 } from "lucide-react";
 
 import API from "../../api/axios";
+import AIDescriptionButton from "../../components/admin/AIDescriptionButton";
 
 const AdminEditProduct = () => {
   const navigate = useNavigate();
@@ -406,9 +407,21 @@ const AdminEditProduct = () => {
           {/* DESCRIPTION */}
 
           <div>
-            <label className="mb-2 block text-sm font-semibold text-gray-700">
-              Description
-            </label>
+            <div className="mb-2 flex items-center justify-between gap-3">
+              <label className="block text-sm font-semibold text-gray-700">
+                Description
+              </label>
+
+              <AIDescriptionButton
+                name={formData.name}
+                category={categories.find((c) => c._id === formData.category)?.name}
+                unit={formData.unit}
+                disabled={saving}
+                onGenerated={(text) =>
+                  setFormData((previous) => ({ ...previous, description: text }))
+                }
+              />
+            </div>
 
             <textarea
               name="description"

@@ -15,10 +15,14 @@ const reportRoutes = require("./routes/reportRoutes");
 const addressRoutes = require("./routes/addressRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const wishlistRoutes = require("./routes/wishlistRoutes");
+const aiRoutes = require("./routes/aiRoutes");
 
 const connectDB = require("./config/db");
 
 const app = express();
+
+// needed so rate limiting sees the real client IP behind Render / Vercel proxies
+app.set("trust proxy", 1);
 
 // ===============================
 // DATABASE
@@ -70,6 +74,9 @@ app.use("/api/addresses", addressRoutes);
 app.use("/api/reviews", reviewRoutes);
 
 app.use("/api/wishlist", wishlistRoutes);
+
+// AI features (chatbot, smart search, recommendations, insights)
+app.use("/api/ai", aiRoutes);
 
 // ===============================
 // ROOT ROUTE

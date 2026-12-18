@@ -9,6 +9,7 @@ import {
   Image,
   TicketPercent,
   BarChart3,
+  Sparkles,
   X,
   UserCircle,
   Loader2,
@@ -64,6 +65,11 @@ const AdminSidebar = ({ open, onClose }) => {
       name: "Reports",
       path: "/admin/reports",
       icon: BarChart3,
+    },
+    {
+      name: "AI Insights",
+      path: "/admin/ai-insights",
+      icon: Sparkles,
     },
   ];
 
